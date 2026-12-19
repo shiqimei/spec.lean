@@ -22,6 +22,12 @@ jobs:
       - name: Verify the specification
         run: ~/.elan/bin/lean -o "$RUNNER_TEMP/Spec.olean" Spec.lean
       - name: Verify the delivery requirement
-        run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean AGENTS.lean
+        run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean -o "$RUNNER_TEMP/AGENTS.olean" AGENTS.lean
       - name: Verify the refund example
-        run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/Refund.lean
+        run: |
+          mkdir -p "$RUNNER_TEMP/examples"
+          LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean -o "$RUNNER_TEMP/examples/Refund.olean" examples/Refund.lean
+      - name: Verify the controlled English experiment
+        run: |
+          ~/.elan/bin/lean -o "$RUNNER_TEMP/English.olean" English.lean
+          LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/ControlledEnglish.lean

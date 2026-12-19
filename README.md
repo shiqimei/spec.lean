@@ -12,6 +12,19 @@ With Elan on your path, check the entire core from the repository root.
 lean Spec.lean
 ```
 
+## Can six English forms express a policy?
+
+```lean
+Every reviewedBuild is authorized
+Every (authorized and passed) is deployable
+No frozenBuild is deployable
+```
+
+The [controlled English experiment](ENGLISH.md) tries six optional forms on
+19 requirements across five domains. The [proofs](examples/ControlledEnglish.lean)
+include a pair of commits that expose a quantifier mistake and a checkout
+where changing the parentheses changes who gets free shipping.
+
 ## Ask a question
 
 `Spec Model` is a predicate on possible models. For example, let the model

@@ -119,7 +119,7 @@ person or an agent should be able to do the following.
 
 ## When to add something
 
-The current extension to Lean is zero. Structures describe inputs and bundles
+The core uses standard Lean. Structures describe inputs and bundles
 of obligations. Functions compute. Propositions compose. Theorems carry the
 evidence. The entire contract and its proofs run with `lean Spec.lean`.
 
@@ -127,3 +127,7 @@ Before adding syntax, an annotation, or a tool, show a real specification
 where plain Lean obscures an important distinction or prevents a useful
 check. Try a definition or theorem first. Keep the addition only if it makes
 that distinction visible or that check possible.
+
+The [controlled English experiment](ENGLISH.md) tests this criterion on
+short policy statements. Its syntax is opt-in. The core, delivery rule and
+refund policy remain independent references for comparison.
