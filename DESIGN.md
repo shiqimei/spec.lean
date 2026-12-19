@@ -9,6 +9,69 @@
    needs answered. Use the smallest Lean expression that answers it. Remove
    any machinery that contributes no new answer.
 
+## What is a specification?
+
+```lean
+abbrev Spec (Model : Type) := Model → Prop
+```
+
+A model is one possible implementation, policy, or state of the world.
+A specification selects the models that satisfy it. A claim is another
+predicate on the same models. This lets us ask whether the rules force the
+claim, exclude it, or leave it open.
+
+For a source with clauses of type `Clause`, a reviewer supplies one meaning
+per clause as a total function `Clause → Spec Model`. The model type and the
+list of clauses are decisions about scope. The reviewer must compare those
+decisions and each meaning with the original words.
+
+`Faithful source written` requires the written specification to accept exactly
+the models satisfying every source clause. The formalization in
+[Spec.lean](Spec.lean) establishes three consequences.
+
+- `unfaithful_iff` gives two ways to disprove fidelity. Exhibit an accepted
+  model violating a particular clause, or a rejected model obeying them all.
+- `Faithful.combine` lets us combine two faithful translations by conjunction.
+  The combined rules may still conflict.
+- `faithful_iff_same_answers` proves that fidelity is equivalent to preserving
+  every verdict for every Lean proposition on the models. If a model is
+  gained or lost, the question “is the model this particular one?” separates
+  the specifications. Finding a useful business example can take more work.
+
+## How Spec.lean specifies itself
+
+Take review functions as the models. `Self rules claim` states their contract
+without mentioning the implementation. A reviewer must withhold judgment
+when no evidence is supplied. Given evidence, it must return an answer with
+the following meaning.
+
+| Answer | Obligation |
+| --- | --- |
+| `inconsistent` | No model satisfies the rules. |
+| `required` | At least one model satisfies the rules and all such models satisfy the claim. |
+| `forbidden` | At least one model satisfies the rules and all such models falsify the claim. |
+| `undetermined` | Two satisfying models give opposite answers. |
+
+`Evidence` certifies two facts. Can the claim hold in a satisfying model?
+Can it fail in one? Each Boolean needs a proof in both directions. A negative
+answer requires ruling out every witness. Stopping a search early gives no
+such proof. Passing `none` to `check` records a pending review.
+
+`complete` proves in classical logic that exactly one verdict applies to each
+pair of rules and claim. Computation requires evidence. `Evidence.ofDecidable`
+computes it when Lean has decision procedures for both existence questions.
+A domain proof can supply it even when the models cannot be enumerated.
+
+`check_iff` relates the executable result to its logical meaning.
+`Faithful.check_iff` carries that result back to the supplied source clauses.
+`self_iff` proves that the reviewers satisfying `Self` are exactly those equal
+to `check` on every input. `self_review` then uses the same definition of
+`required` to show that the contract admits a reviewer and forces this behavior.
+
+These theorems concern the formal clauses and the reviewer. A missing source
+clause, mistranslated premise, or inaccurate external input can change the
+real decision while all proofs pass.
+
 ## What does the wording actually decide?
 
 Suppose a model reads “refund verified defects through day 30” and rejects a
@@ -19,13 +82,14 @@ That sentence is now available for review. A model's answer can suggest a
 premise. Only the policy owner can confirm it. We can do useful work before
 that confirmation by proving exactly which decisions depend on it.
 
-In [Spec.lean](Spec.lean), `Requirements` describes every decision function
-that satisfies the three stated rules. `OnlyListed` names the proposed
-restriction separately. The distinction lets a reviewer ask two questions
-about the same request.
+In [examples/Refund.lean](examples/Refund.lean), `source` states the three
+rules separately. `Requirements` bounds the approvals between two executable
+policies. `faithful` proves that these bounds capture exactly the source rules.
+`OnlyListed` names the proposed restriction separately. The distinction lets
+a reviewer ask two questions about the same request.
 
 - Can two functions satisfy every rule and disagree here? `undetermined_iff`
-  characterizes all such requests and supplies two functions as witnesses.
+  characterizes all such requests. `evidence` supplies the two witnesses.
 - If we adopt the restriction, is there exactly one answer for every request?
   `with_only_listed` proves that the combined requirements hold precisely for
   functions equal to `listed`.
@@ -57,7 +121,7 @@ person or an agent should be able to do the following.
 
 The current extension to Lean is zero. Structures describe inputs and bundles
 of obligations. Functions compute. Propositions compose. Theorems carry the
-evidence. One file runs with `lean Spec.lean`.
+evidence. The entire contract and its proofs run with `lean Spec.lean`.
 
 Before adding syntax, an annotation, or a tool, show a real specification
 where plain Lean obscures an important distinction or prevents a useful

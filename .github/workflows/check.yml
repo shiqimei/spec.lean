@@ -19,4 +19,7 @@ jobs:
           echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz" | sha256sum --check
           tar -xzf elan.tar.gz
           ./elan-init -y --default-toolchain none --no-modify-path
-      - run: ~/.elan/bin/lean Spec.lean
+      - name: Verify the specification
+        run: ~/.elan/bin/lean -o "$RUNNER_TEMP/Spec.olean" Spec.lean
+      - name: Verify the refund example
+        run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/Refund.lean
