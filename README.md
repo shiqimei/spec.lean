@@ -31,6 +31,32 @@ If the reviewer has no evidence, the result is `none`.
 `Spec.check` is the unique function satisfying it. `Spec.self_review` applies
 the review semantics to that claim about the reviewer itself.
 
+## Bootstrap AGENTS.md
+
+[AGENTS.lean](AGENTS.lean) uses `Spec.check` to answer a question about this
+repository. May the agent report completion? The same ordered steps generate
+the delivery checklist in [AGENTS.md](AGENTS.md).
+
+```sh
+out=$(mktemp -d)
+lean -o "$out/Spec.olean" Spec.lean
+LEAN_PATH="$out" lean --run AGENTS.lean --write
+LEAN_PATH="$out" lean --run AGENTS.lean --check
+```
+
+`--write` works even when `AGENTS.md` is absent. CI runs `--check` to compare
+the committed file byte for byte with the generated Markdown.
+
+For one task revision, record successful steps for the same commit and
+upstream. A push without subsequent confirmation gives `forbidden`. Once
+all steps occur in order, `undetermined` means the agent may report now or
+wait. Retries are allowed.
+
+`permitted_iff_checklist` proves this judgment agrees with the checklist
+read back from the generated bullets for every such history. The proof
+assumes accurate events and the reviewed English wording for each step.
+CI checks the document. It does not observe the agent's Git operations.
+
 ## Should we refund a verified defect one second after day 30?
 
 The [refund example](examples/Refund.lean) starts from three requirements.

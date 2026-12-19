@@ -21,5 +21,7 @@ jobs:
           ./elan-init -y --default-toolchain none --no-modify-path
       - name: Verify the specification
         run: ~/.elan/bin/lean -o "$RUNNER_TEMP/Spec.olean" Spec.lean
+      - name: Verify the delivery rules and generated AGENTS.md
+        run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean --run AGENTS.lean --check
       - name: Verify the refund example
         run: LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/Refund.lean
