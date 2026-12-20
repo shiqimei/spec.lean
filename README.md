@@ -12,18 +12,34 @@ With Elan on your path, check the entire core from the repository root.
 lean Spec.lean
 ```
 
-## Can six English forms express a policy?
+## Which account does each user use?
 
 ```lean
-Every reviewedBuild is authorized
-Every (authorized and passed) is deployable
-No frozenBuild is deployable
+Every user (owns Some account and uses Some account)
+Every user (owns and uses) Some account
+No user (uses and not owns) Some account
 ```
 
-The [controlled English experiment](ENGLISH.md) tries six optional forms on
-19 requirements across five domains. The [proofs](examples/ControlledEnglish.lean)
-include a pair of commits that expose a quantifier mistake and a checkout
-where changing the parentheses changes who gets free shipping.
+The first rule allows two users to swap accounts. The second requires each
+user to use at least one account they own. They could still use someone
+else's account too. The third rule forbids that, even if a user owns nothing.
+
+[Run the counterexamples](examples/Relations.lean) with the optional
+[English notation](English.lean). `Spec.check` returns `some .undetermined`
+when asked whether the first rule forces the second.
+
+```sh
+out=$(mktemp -d)
+lean -o "$out/Spec.olean" Spec.lean
+lean -o "$out/English.olean" English.lean
+LEAN_PATH="$out" lean examples/Relations.lean
+```
+
+The [controlled English experiment](ENGLISH.md) revisits 19 requirements
+from five domains. Seventeen use the shared notation with domain predicates.
+Two Git steps also need a definition of event order. Lean checks the
+[delivery rule](examples/ControlledEnglish.lean) against `Agents.MayReport`
+for every task and history.
 
 ## Ask a question
 

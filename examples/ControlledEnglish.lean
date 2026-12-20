@@ -56,14 +56,74 @@ theorem splitCommits :
       ¬ ((Every required is inFirst) ∨ (Every required is inSecond)) := by
   simp [itemIn]
 
+def inSequence {Action Key : Type} (first second : List Action → Key → Prop)
+    (history : List Action) (key : Key) : Prop :=
+  ∃ earlier later, history = earlier ++ later ∧ first earlier key ∧ second later key
+
+local infixr:63 " before " => inSequence
+
+def allowed (task : Task) (history : List Event) : Prop :=
+  task.requester = task.owner →
+    Some commitId is (changesVerified before committed before pushed before confirmed) history
+where
+  commitId (_ : String) := True
+  changesVerified (events : List Event) (_ : String) :=
+    Every itemIn task.completed is verifiedIn events
+  committed (events : List Event) (id : String) :=
+    ∃ files, (Every itemIn task.files is itemIn files) ∧ Event.committed id files ∈ events
+  pushed (events : List Event) (id : String) :=
+    Event.pushed task.branch task.upstream id ∈ events
+  confirmed (events : List Event) (id : String) :=
+    ∃ reachable, Event.observed task.upstream reachable ∈ events ∧ id ∈ reachable
+
 theorem agrees (task : Task) (history : List Event) :
-    MayReport task history ↔
-      (task.requester = task.owner →
-       ∃ checks later id files reachable, history = checks ++ later ∧
-         (Every itemIn task.completed is verifiedIn checks) ∧
-         (Every itemIn task.files is itemIn files) ∧
-         [Event.committed id files, .pushed task.branch task.upstream id,
-           .observed task.upstream reachable].Sublist later ∧ id ∈ reachable) := Iff.rfl
+    MayReport task history ↔ allowed task history := by
+  constructor
+  · intro rule owner
+    obtain ⟨checks, later, id, files, reachable, split, reviewed, included, chain, seen⟩ := rule owner
+    obtain ⟨record, rest, next, commit, tail⟩ := List.cons_sublist_iff.mp chain
+    obtain ⟨send, watch, last, push, observation⟩ := List.cons_sublist_iff.mp tail
+    exact ⟨id, trivial, checks, later, split, reviewed, record, rest, next, ⟨files, @included, commit⟩,
+      send, watch, last, push, reachable, List.singleton_sublist.mp observation, seen⟩
+  · intro rule owner
+    obtain ⟨id, _, checks, later, split, reviewed, record, rest, next, ⟨files, included, commit⟩,
+      send, watch, last, push, reachable, observation, seen⟩ := rule owner
+    exact ⟨checks, later, id, files, reachable, split, reviewed, fun {_} => included _,
+      List.cons_sublist_iff.mpr ⟨record, rest, next, commit,
+        List.cons_sublist_iff.mpr ⟨send, watch, last, push, List.singleton_sublist.mpr observation⟩⟩, seen⟩
+
+theorem ordered {task : Task} {history : List Event}
+    (owner : task.requester = task.owner) (rule : allowed task history) :
+    ∃ id files reachable, [Event.committed id files, .pushed task.branch task.upstream id,
+      .observed task.upstream reachable].Sublist history ∧ id ∈ reachable := by
+  obtain ⟨checks, _, id, files, reachable, rfl, _, _, chain, seen⟩ := (agrees _ _).mpr rule owner
+  exact ⟨id, files, reachable, chain.trans (List.sublist_append_right checks _), seen⟩
+
+theorem reversed (task : Task) (owner : task.requester = task.owner) (id : String) :
+    ¬ allowed task [.pushed task.branch task.upstream id, .committed id task.files,
+      .observed task.upstream [id]] := by
+  intro rule
+  obtain ⟨_, _, _, chain, _⟩ := ordered owner rule
+  cases chain.eq_of_length rfl
+
+theorem wrongCommit (task : Task) (owner : task.requester = task.owner)
+    (id other : String) (different : id ≠ other) :
+    ¬ allowed task [.committed id task.files, .pushed task.branch task.upstream id,
+      .observed task.upstream [other]] := by
+  intro rule
+  obtain ⟨_, _, _, chain, seen⟩ := ordered owner rule
+  cases chain.eq_of_length rfl
+  exact different (List.mem_singleton.mp seen)
+
+theorem retry (task : Task) (id : String) (extra : Event) :
+    allowed task (task.completed.map Event.verified ++ [.pushed task.branch task.upstream id,
+      .committed id task.files, extra, .pushed task.branch task.upstream id,
+      .observed task.upstream [id]]) := by
+  apply (agrees _ _).mp
+  intro _
+  refine ⟨_, _, id, task.files, [id], rfl, ?_, fun {_} proof => proof, ?_, by simp⟩
+  · exact fun _ done => List.mem_map_of_mem done
+  · simp [List.sublist_cons_iff]
 
 end Delivery
 
@@ -78,7 +138,8 @@ open Order
 
 def purchase : Spec Order := fun _ => True
 def atLeast (cents : Nat) : Spec Order := fun order => order.subtotalCents ≥ cents
-def costing (cents : Nat) : Spec Order := fun order => order.subtotalCents = cents
+def subtotal : Spec Nat := fun _ => True
+def appearsOn (cents : Nat) (order : Order) : Prop := order.subtotalCents = cents
 
 def free (order : Order) : Bool :=
   order.domestic && (decide (5000 ≤ order.subtotalCents) || order.plus)
@@ -99,20 +160,28 @@ theorem localOnly : No (not domestic) is free := by
 theorem threshold : Every (domestic and atLeast 5000) is free :=
   fun order ⟨localOrder, enough⟩ => eligible order ⟨localOrder, .inl enough⟩
 
-theorem nonmember : Every (domestic and not plus) is
-    ((free and atLeast 5000) or (not free and not atLeast 5000)) := by
-  simp [free, atLeast]
+theorem nonmember : Every (domestic and not plus) is (free if and only if atLeast 5000) := by
+  intro order member
+  simp [free, atLeast, member.1, member.2]
+
+theorem decisive : Every purchase is (free if and only if not charged) := by
+  simp [purchase, free, charged]
   grind
 
-theorem decisive : Every purchase is ((free and not charged) or (charged and not free)) := by
-  simp [purchase, free, charged]
+theorem decisiveMeaning : (Every purchase is (free if and only if not charged)) ↔
+    ∀ order, free order ≠ charged order := by
+  simp [purchase, Bool.not_eq_true]
   grind
 
 theorem waiver : Some (purchase and not atLeast 5000) is free :=
   ⟨⟨true, true, 1⟩, by simp [purchase, atLeast, free]⟩
 
-theorem memberAtAnySubtotal (cents : Nat) : Some (plus and costing cents) is free :=
-  ⟨⟨true, true, cents⟩, by simp [costing, free]⟩
+theorem memberAtAnySubtotal : Every subtotal appearsOn Some (plus and free) :=
+  fun cents _ => ⟨⟨true, true, cents⟩, ⟨rfl, by simp [free]⟩, rfl⟩
+
+theorem subtotalMeaning : (Every subtotal appearsOn Some (plus and free)) ↔
+    ∀ cents, ∃ order, order.subtotalCents = cents ∧ order.plus ∧ free order := by
+  simp [appearsOn, subtotal, and_left_comm, and_comm]
 
 end Checkout
 
