@@ -1,0 +1,21 @@
+id	expected	change
+001	ARAA	Also reject every input outside the existing sufficient condition.
+004	?RR?R	Drop the null baz requirement. Keep all remaining checks necessary only.
+005	RRRRRRAA	Divisibility by 5 no longer matters. Keep the other two divisibility checks and the rule for nonnumbers.
+008	AARR	For objects, exactly one of the two property tests must hold. Keep the treatment of nonobjects.
+018	ARRA	Make the existing necessary condition sufficient as well.
+021	AAAR	For arrays, either the evenness check or the existence check now suffices. Reject arrays failing both. Keep the nonarray rule.
+022	RRR?	For arrays, require a second element and require it to be numeric. Keep the admin requirement and the direction of the rule.
+024	??A?	For arrays, change the sufficient count from at least two to exactly two. Keep the nonarray rule.
+027	AAR	Allow zero occurrences as well as one. Continue rejecting arrays with more.
+030	ARAAA	Reverse the key dependency. Now foo requires bar instead of bar requiring foo. Keep the rule exhaustive.
+031	AAARRR	Make the existing necessary condition sufficient as well.
+039	ARRRRR	Make foo mandatory and keep both literal value checks.
+043	ARAR	Make the existing necessary condition sufficient as well.
+052	?RR?	Tighten the maximum to one code point. Keep the direction of the rule.
+054	A??A	Change the upper bound to exclude 3. Keep the direction of the rule.
+058	AARR	Reject all nonstrings. Keep the existing length check for strings.
+067	AAAR	Change exclusive choice to inclusive choice. Keep the rule exhaustive.
+070	RAAA	Allow both bar and baz to be present together. Keep all other requirements.
+078	ARRA	Also reject every input outside the existing sufficient condition.
+099	AAR	Drop the uniqueness requirement and keep the other checks.

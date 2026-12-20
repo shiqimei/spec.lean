@@ -1,0 +1,31 @@
+answers unconditional equivalences 98 conditional with counterexample ['014', '039']
+changes unconditional equivalences 19 conditional with counterexample ['039']
+Measure                            markdown     native    english
+Exact controls                           50         50         50
+Exact weakened                           50         50         50
+Exact rules                             100        100        100
+Correct distinct rows                   372        372        372
+Correct control tests                   264        264        264
+Correct expanded tests                  517        517        517
+Correct gap nominations                  50         50         50
+False nominations on controls             0          0          0
+Unsupported decisions                     0          0          0
+Lost obligations                          0          0          0
+Valid opposing pairs                     50         50         50
+Correct revisions                        20         20         20
+Stable decisions kept                 61/61      61/61      61/61
+Reader correct                           20         20         20
+Executable probes correct                 -         20         20
+Rule characters                        6626       6628       6737
+Median characters                      58.0       57.0       63.5
+Characters on controls                 3303       3258       3804
+Characters on weakened rules           3323       3370       2933
+Total edit distance                     422        319        352
+Median edit distance                   23.5       10.0       17.0
+markdown vs native exclusive wins 0 0
+markdown vs english exclusive wins 0 0
+native vs english exclusive wins 0 0
+Open rows 88
+Control tests 264
+Shorter English on controls 6
+Shorter English on weakened rules 50

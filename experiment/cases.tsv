@@ -1,0 +1,101 @@
+source	condition	facts
+additionalProperties/0	the input is not an object or every key is foo, bar or starts with v	isObject=110001 hasFoo=110001 hasBar=010000 hasVKey=000001 hasOtherKey=010000
+additionalProperties/2	every property other than foo and bar has a Boolean value	hasFoo=111 hasBar=011 hasExtra=011 allExtrasBoolean=110
+allOf/0	the input either is not an object or has both an integer bar and a string foo	isObject=1111 hasBar=1011 integerBar=1010 hasFoo=1101 stringFoo=1101
+allOf/1	the input either is not an object or has an integer bar, a string foo and a null baz	isObject=11111 integerBar=10111 stringFoo=11010 nullBaz=11100
+allOf/11	the input is not a number or is divisible by each of 2, 3 and 5	isNumber=11111111 divisibleByTwo=00001111 divisibleByThree=00110011 divisibleByFive=01010101
+anyOf/0	the input is an integer, is a number of at least 2, or is not numeric	isNumber=1111 isInteger=1010 atLeastTwo=0110
+anyOf/1	the input is a string whose length is at most 2 or at least 4	isString=011 atMostTwo=000 atLeastFour=010
+anyOf/5	the input is not an object or has an integer bar or a string foo, possibly both	isObject=1111 integerBar=1010 stringFoo=0110
+const/0	the input equals the number 2	isNumber=110 equalsTwo=100 isString=001
+const/1	the input is an object with exactly two properties, foo equal to "bar" and baz equal to "bax"	isObject=1110 twoKeys=1100 fooIsBar=1110 bazIsBax=1100
+const/2	the input is an array of length one and its first item is exactly {"foo":"bar"}	isArray=111 lengthOne=110 firstEqualsFooBar=100
+const/4	the input is the Boolean false	isBoolean=100 isFalse=100 isZero=011
+const/5	the input is the Boolean true	isBoolean=100 isTrue=100 isOne=011
+const/10	the input is numeric zero	isBoolean=100000 isNumber=011000 isZero=011000
+const/11	the input equals the number one	isNumber=011 isTrue=100 isOne=011
+const/12	the input equals the number minus two	isNumber=11111 negative=10101 equalsMinusTwo=10100
+const/13	the input equals 9007199254740992	isNumber=1111 equalsTarget=1010 belowTarget=0101
+contains/0	the input is not an array or contains an item that is nonnumeric or at least 5	isArray=1111100 nonempty=1111000 hasNonnumeric=0000000 hasAtLeastFive=1110000
+contains/1	the input is not an array or contains the number 5	isArray=111 hasFive=110 repeatedFive=010
+contains/3	the input is not an array	isArray=1100000 nonemptyArray=1000000
+contains/4	the input is not an array or both of these hold for it — each numeric item is even, and some item is nonnumeric or a multiple of 3	isArray=1111 allNumbersEven=1010 hasNonnumeric=0000 hasMultipleOfThree=0110
+contains/5	the input is not an array or it contains "admin" and its second item, if present, is numeric	isArray=11111 hasAdmin=00101 hasSecond=00011 secondNumeric=00011
+contains/10	the input is not an array or has at least one occurrence of the number 1	isArray=11111 hasOne=00111 twoOrMoreOnes=00001
+contains/11	the input is not an array or contains the number 1 at least twice	isArray=111111 hasOne=011111 twoOrMoreOnes=000111 overTwoOnes=000010
+contains/13	the input is not an array or contains exactly two occurrences of the number 1	isArray=1111 hasOne=0111 twoOrMoreOnes=0011 overTwoOnes=0010
+contains/17	the input is not an array or contains at most one occurrence of the number 1	isArray=111 hasOne=011 twoOrMoreOnes=001
+contains/19	the input is not an array or the number 1 occurs exactly once	isArray=11111 hasOne=01111 twoOrMoreOnes=00101
+contains/21	the input is not an array or contains between one and three occurrences of the number 1, inclusive	isArray=111 hasOne=011 overThreeOnes=001
+default/2	the input is an object, and alpha, if present in the original input, is a number no greater than 3	isObject=111 hasAlpha=110 alphaNumeric=110 alphaAboveThree=010
+dependentRequired/1	the input has no bar key or also has a foo key, regardless of their values	isObject=111111000 hasBar=001111000 hasFoo=011001000
+dependentRequired/5	the presence of quux implies the presence of both foo and bar	hasQuux=001111 hasFoo=011100 hasBar=011010
+dependentRequired/7	every key containing LF has its CR counterpart and every key containing a double quote has its single-quote counterpart	hasLF=1010 hasCR=1000 hasDoubleQuote=0101 hasSingleQuote=0100
+dependentSchemas/0	bar is absent, or bar is an integer and foo, if present, is also an integer	hasBar=10111000 integerBar=10100000 hasFoo=11111000 integerFoo=10010000
+dependentSchemas/2	the input has no bar key, whether or not it has foo	hasFoo=1010 hasBar=0110
+dependentSchemas/4	a tab key implies at least four properties and a single-quote key implies its double-quote counterpart at the top level	hasTab=1010 fourOrMoreKeys=1000 hasSingleQuote=0101 hasDoubleQuote=0000
+dependentSchemas/6	whenever foo exists, the entire set of keys is a subset of {bar}	hasFoo=1010 hasBar=0110 onlyBarKeys=0100
+enum/1	the input equals 6, "foo", [], true or exactly {"foo":12}	isSix=00000 isFoo=00000 emptyArray=10000 isTrue=00000 exactlyFooTwelve=00010 hasFoo=00111
+enum/2	the input is either the number 6 or null	isSix=010 isNull=100 isString=001
+enum/4	the input is an object containing bar equal to "bar", with foo equal to "foo" if present	isObject=111111 hasFoo=111010 fooIsFoo=101010 hasBar=111100 barIsBar=110100
+enum/5	the input equals "foo" followed by a single LF or CR character followed by "bar"	isString=111 matchesLF=100 matchesCR=010
+if-then-else/3	if the input is a negative number then it is at least -10	isNumber=111 negative=110 atLeastMinusTen=101
+if-then-else/4	the input is nonnumeric, negative or even	isNumber=111 negative=100 evenNumber=010
+if-then-else/5	the input is nonnumeric or it meets the following numeric test — negative numbers must be at least -10 and other numbers must be even	isNumber=1111 negative=1100 atLeastMinusTen=1011 evenNumber=0110
+if-then-else/9	the input is a string equal to "yes" for lengths up to 4 and equal to "other" for longer lengths	isString=1111 shortString=1010 isYes=1000 isOther=0100
+items/0	the input is not an array or all of its elements are integers	isArray=1100 allIntegers=1011 nonemptyArray=1100
+items/1	the input is not an array or it meets both positional rules — the first element must be an integer if present and the second must be a string if present	isArray=111110 hasFirst=111100 firstInteger=101100 hasSecond=110100 secondString=100100
+items/5	the input is not an array or it has at most one item	isArray=111 hasFirst=110 hasSecond=010
+items/7	the input is an array of at most three arrays, each with at most two entries, all entries being objects with a foo key	isArray=111111 overThree=010000 allArrays=111011 longInnerArray=001000 entriesObjects=111111 allEntriesHaveFoo=111101
+items/10	the input is an array, all members through the next three levels are arrays and every fourth-level element is a number	isArray=111 levelOneArrays=111 levelTwoArrays=111 levelThreeArrays=110 levelFourNumbers=101
+items/16	the input is not an array or has no more than three items	isArray=11111 atLeastThree=00011 overThree=00001
+maxItems/0	the input is not an array or has no more than two items	isArray=1110 belowTwo=1000 exactlyTwo=0100 aboveTwo=0010
+maxLength/0	the input is not a string or has at most two Unicode code points	isString=11101 belowTwo=10000 exactlyTwo=01001 aboveTwo=00100
+maxProperties/0	the input is not an object or has at most two keys	isObject=111000 belowTwo=100000 exactlyTwo=010000 aboveTwo=001000
+maximum/0	the input is not a number or is at most 3	isNumber=1110 belowThree=1000 exactlyThree=0100 aboveThree=0010
+maximum/1	the input is not a number or is at most 300	isNumber=1111 belowLimit=1000 atLimit=0110 aboveLimit=0001
+maximum/4	the input is not a number or is strictly less than 3	isNumber=1110 belowThree=1000 exactlyThree=0100 aboveThree=0010
+minItems/0	the input is not an array or has at least one item	isArray=1110 hasFirst=1100 hasSecond=1000
+minLength/0	the input is not a string or has at least two Unicode code points	isString=11101 belowTwo=00101 exactlyTwo=01000 aboveTwo=10000
+minProperties/0	the input is not an object or has at least one key	isObject=11100000 hasFirst=11000000 hasSecond=10000000
+minimum/0	the input is not a number or is at least 1.1	isNumber=1110 belowLimit=0010 atLimit=0100 aboveLimit=1000
+minimum/3	the input is not a number or is at least -2	isNumber=1111110 belowLimit=0000110 atLimit=0011000 aboveLimit=1100000
+minimum/4	the input is not a number or is strictly greater than 1.1	isNumber=1110 belowLimit=0010 atLimit=0100 aboveLimit=1000
+multipleOf/0	the input is not a number or is a multiple of 2	isNumber=110 evenNumber=100
+multipleOf/2	the input is not a number or is a multiple of 1.5	isNumber=1111 negative=0010 isZero=1000 multipleOfOnePointFive=1110
+not/1	the input is neither an integer nor a Boolean	isInteger=010 isBoolean=001 isString=100
+not/2	the input is not an object, or has a foo property whose value is not a string	isObject=011 hasFoo=011 stringFoo=001
+oneOf/0	exactly one of two tests succeeds — being an integer, or being nonnumeric or at least 2	isNumber=1111 isInteger=1010 atLeastTwo=0110
+oneOf/1	the input is a string and exactly one of two bounds holds — length at least 2, length at most 4	isString=011 atLeastTwo=011 atMostFour=001
+oneOf/6	the input is an object with exactly one of these properties satisfied — bar exists and is an integer, foo exists and is a string	isObject=1111 integerBar=1010 stringFoo=0110
+oneOf/8	the input is an object with foo and exactly one of bar and baz	isObject=1111 hasFoo=0111 hasBar=1101 hasBaz=0011
+oneOf/9	the input is an object with exactly one of bar and foo, irrespective of baz	isObject=1111 hasBar=1010 hasFoo=0110 hasBaz=0001
+pattern/0	the input is not a string or consists entirely of lowercase a characters, allowing the empty string	isString=11000000 onlyLowerA=10000000
+patternProperties/0	every property whose key contains an f followed later by an o has an integer value	isObject=1111000 matchingKey=1111000 matchingNonInteger=0011000
+patternProperties/1	all property values are integers and every key containing two consecutive lowercase a characters has a value no greater than 20	allIntegers=111010 hasDoubleA=011011 doubleAOverTwenty=000011
+patternProperties/2	keys containing two consecutive digits have Boolean values and keys containing X_ have string values	hasDigits=0100 digitsNonBoolean=0100 hasX=0001 xNonString=0001
+patternProperties/3	no key contains a lowercase b, even if it also contains an f	keyWithB=01110 keyWithF=10110
+patternProperties/5	the input is an object and all keys made entirely of one or more Unicode letters have numeric values	isObject=111 hasLetterKey=110 letterKeyNonNumeric=010
+properties/0	foo is an integer if present and bar is a string if present	hasFoo=111000 integerFoo=110000 hasBar=111000 stringBar=100000
+properties/1	foo, if present, is an array of at most three elements, bar, if present, is an array, arrays at keys matching f.o have at least two elements, and values at all remaining keys are integers	hasFoo=11100000 fooArray=11100000 fooTooLong=01000000 hasBar=00000100 barArray=00000100 shortMatchingArray=00101000 nonIntegerExtra=00000001
+properties/2	bar is absent, with no restriction on foo	hasFoo=0101 hasBar=0011
+properties/5	__proto__ and constructor have numeric values whenever present, and the length field of toString is a string if present	badProto=0001000 badConstructor=0000010 badLength=0000100
+propertyNames/0	each property name contains at most three Unicode code points	isObject=11100000 hasLongName=01000000
+propertyNames/1	every key is a nonempty string of lowercase a characters	hasKeys=110 badKey=010
+propertyNames/4	every key equals foo	hasFoo=100 hasOtherKey=010
+propertyNames/5	every key is foo or bar	hasFoo=1100 hasBar=0100 hasOtherKey=0010
+required/1	the input is not an object or it contains a foo key	isObject=1100000 hasFoo=1000000 hasBar=0100000
+required/6	the input is not an object or has all three keys __proto__, toString and constructor	isObject=0011111 hasProto=0001001 hasToString=0000101 hasConstructor=0000011
+type/0	the input is an integer	isNumber=11000000 isInteger=10000000 isString=00110000
+type/2	the input is a number, including integers	isNumber=111000000 isInteger=110000000 isBoolean=000000010
+type/3	the input is a string, including the empty string	isNumber=110000000 isString=001110000 emptyString=000010000
+type/4	the input is an object	isObject=0001000 isArray=0000100 isNull=0000001
+type/5	the input is an array	isObject=0001000 isArray=0000100 isNull=0000001
+type/6	the input is a Boolean	isNumber=1110000000 isBoolean=0000000110 isNull=0000000001
+type/7	the input is null	isNumber=1110000000 isBoolean=0000000110 isNull=0000000001
+type/10	the input is an integer or a string	isInteger=1000000 isNumber=1010000 isString=0100000
+type/11	the input is an array or an object	isArray=10000 isObject=01000 isNull=00001
+type/12	the input is an array, object or null	isArray=10000 isObject=01000 isNull=00100
+uniqueItems/0	the input is not an array or all items are pairwise distinct under JSON equality	isArray=11111111111111111111111111 duplicate=01110001011010110000010100
+uniqueItems/4	the input is not an array or contains at most two elements, all Boolean and pairwise distinct	isArray=11111 overTwo=00001 allBoolean=11110 duplicate=00110
+uniqueItems/8	the input is not an array or contains at most two elements, all Boolean, allowing duplicates	isArray=11111 overTwo=00001 allBoolean=11110 duplicate=00110

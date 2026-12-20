@@ -1,0 +1,100 @@
+001 | 2 | ∀ row, (¬ isObject row ∨ ¬ hasOtherKey row) → accepted row
+002 | - | ∀ row, accepted row ↔ allExtrasBoolean row
+003 | - | ∀ row, accepted row ↔ (¬ isObject row ∨ (integerBar row ∧ stringFoo row))
+004 | 1 | ∀ row, accepted row → (¬ isObject row ∨ (integerBar row ∧ stringFoo row ∧ nullBaz row))
+005 | - | ∀ row, accepted row ↔ (¬ isNumber row ∨ (divisibleByTwo row ∧ divisibleByThree row ∧ divisibleByFive row))
+006 | 4 | ∀ row, (isInteger row ∨ (isNumber row ∧ atLeastTwo row) ∨ ¬ isNumber row) → accepted row
+007 | 1 | ∀ row, (isString row ∧ (atMostTwo row ∨ atLeastFour row)) → accepted row
+008 | - | ∀ row, accepted row ↔ (¬ isObject row ∨ integerBar row ∨ stringFoo row)
+009 | 1 | ∀ row, accepted row → equalsTwo row
+010 | 2 | ∀ row, (isObject row ∧ twoKeys row ∧ fooIsBar row ∧ bazIsBax row) → accepted row
+011 | 1 | ∀ row, accepted row → (isArray row ∧ lengthOne row ∧ firstEqualsFooBar row)
+012 | - | ∀ row, accepted row ↔ isFalse row
+013 | 2 | ∀ row, isTrue row → accepted row
+014 | - | ∀ row, accepted row ↔ (isNumber row ∧ isZero row)
+015 | - | ∀ row, accepted row ↔ isOne row
+016 | 2 | ∀ row, equalsMinusTwo row → accepted row
+017 | - | ∀ row, accepted row ↔ equalsTarget row
+018 | 1 | ∀ row, accepted row → (¬ isArray row ∨ hasNonnumeric row ∨ hasAtLeastFive row)
+019 | 3 | ∀ row, (¬ isArray row ∨ hasFive row) → accepted row
+020 | - | ∀ row, accepted row ↔ ¬ isArray row
+021 | - | ∀ row, accepted row ↔ (¬ isArray row ∨ (allNumbersEven row ∧ (hasNonnumeric row ∨ hasMultipleOfThree row)))
+022 | 2 | ∀ row, accepted row → (¬ isArray row ∨ (hasAdmin row ∧ (hasSecond row → secondNumeric row)))
+023 | 1 | ∀ row, (¬ isArray row ∨ hasOne row) → accepted row
+024 | 1 | ∀ row, (¬ isArray row ∨ twoOrMoreOnes row) → accepted row
+025 | 1 | ∀ row, (¬ isArray row ∨ (twoOrMoreOnes row ∧ ¬ overTwoOnes row)) → accepted row
+026 | 3 | ∀ row, (¬ isArray row ∨ ¬ twoOrMoreOnes row) → accepted row
+027 | - | ∀ row, accepted row ↔ (¬ isArray row ∨ (hasOne row ∧ ¬ twoOrMoreOnes row))
+028 | 2 | ∀ row, accepted row → (¬ isArray row ∨ (hasOne row ∧ ¬ overThreeOnes row))
+029 | - | ∀ row, accepted row ↔ (isObject row ∧ (hasAlpha row → (alphaNumeric row ∧ ¬ alphaAboveThree row)))
+030 | - | ∀ row, accepted row ↔ (¬ hasBar row ∨ hasFoo row)
+031 | 1 | ∀ row, accepted row → (hasQuux row → (hasFoo row ∧ hasBar row))
+032 | 1 | ∀ row, accepted row → ((hasLF row → hasCR row) ∧ (hasDoubleQuote row → hasSingleQuote row))
+033 | 1 | ∀ row, accepted row → (¬ hasBar row ∨ (integerBar row ∧ (hasFoo row → integerFoo row)))
+034 | - | ∀ row, accepted row ↔ ¬ hasBar row
+035 | 1 | ∀ row, accepted row → ((hasTab row → fourOrMoreKeys row) ∧ (hasSingleQuote row → hasDoubleQuote row))
+036 | 1 | ∀ row, (hasFoo row → onlyBarKeys row) → accepted row
+037 | 1 | ∀ row, accepted row → (isSix row ∨ isFoo row ∨ emptyArray row ∨ isTrue row ∨ exactlyFooTwelve row)
+038 | 1 | ∀ row, accepted row → (isSix row ∨ isNull row)
+039 | - | ∀ row, accepted row ↔ (isObject row ∧ hasBar row ∧ barIsBar row ∧ (hasFoo row → fooIsFoo row))
+040 | - | ∀ row, accepted row ↔ (isString row ∧ (matchesLF row ∨ matchesCR row))
+041 | 1 | ∀ row, accepted row → ((isNumber row ∧ negative row) → atLeastMinusTen row)
+042 | - | ∀ row, accepted row ↔ (¬ isNumber row ∨ negative row ∨ evenNumber row)
+043 | 1 | ∀ row, accepted row → (¬ isNumber row ∨ ((negative row → atLeastMinusTen row) ∧ (¬ negative row → evenNumber row)))
+044 | 3 | ∀ row, (isString row ∧ ((shortString row ∧ isYes row) ∨ (¬ shortString row ∧ isOther row))) → accepted row
+045 | 2 | ∀ row, (¬ isArray row ∨ allIntegers row) → accepted row
+046 | 2 | ∀ row, (¬ isArray row ∨ ((hasFirst row → firstInteger row) ∧ (hasSecond row → secondString row))) → accepted row
+047 | 1 | ∀ row, accepted row → (¬ isArray row ∨ ¬ hasSecond row)
+048 | - | ∀ row, accepted row ↔ (isArray row ∧ ¬ overThree row ∧ allArrays row ∧ ¬ longInnerArray row ∧ entriesObjects row ∧ allEntriesHaveFoo row)
+049 | - | ∀ row, accepted row ↔ (isArray row ∧ levelOneArrays row ∧ levelTwoArrays row ∧ levelThreeArrays row ∧ levelFourNumbers row)
+050 | - | ∀ row, accepted row ↔ (¬ isArray row ∨ ¬ overThree row)
+051 | 1 | ∀ row, accepted row → (¬ isArray row ∨ ¬ aboveTwo row)
+052 | 1 | ∀ row, accepted row → (¬ isString row ∨ ¬ aboveTwo row)
+053 | - | ∀ row, accepted row ↔ (¬ isObject row ∨ ¬ aboveTwo row)
+054 | 3 | ∀ row, (¬ isNumber row ∨ ¬ aboveThree row) → accepted row
+055 | 1 | ∀ row, accepted row → (¬ isNumber row ∨ ¬ aboveLimit row)
+056 | 2 | ∀ row, (¬ isNumber row ∨ belowThree row) → accepted row
+057 | - | ∀ row, accepted row ↔ (¬ isArray row ∨ hasFirst row)
+058 | - | ∀ row, accepted row ↔ (¬ isString row ∨ ¬ belowTwo row)
+059 | 1 | ∀ row, accepted row → (¬ isObject row ∨ hasFirst row)
+060 | 1 | ∀ row, accepted row → (¬ isNumber row ∨ ¬ belowLimit row)
+061 | 3 | ∀ row, (¬ isNumber row ∨ ¬ belowLimit row) → accepted row
+062 | - | ∀ row, accepted row ↔ (¬ isNumber row ∨ aboveLimit row)
+063 | - | ∀ row, accepted row ↔ (¬ isNumber row ∨ evenNumber row)
+064 | - | ∀ row, accepted row ↔ (¬ isNumber row ∨ multipleOfOnePointFive row)
+065 | - | ∀ row, accepted row ↔ (¬ isInteger row ∧ ¬ isBoolean row)
+066 | 1 | ∀ row, accepted row → (¬ isObject row ∨ (hasFoo row ∧ ¬ stringFoo row))
+067 | - | ∀ row, accepted row ↔ ((isInteger row ∧ ¬ (¬ isNumber row ∨ atLeastTwo row)) ∨ (¬ isInteger row ∧ (¬ isNumber row ∨ atLeastTwo row)))
+068 | - | ∀ row, accepted row ↔ (isString row ∧ ((atLeastTwo row ∧ ¬ atMostFour row) ∨ (¬ atLeastTwo row ∧ atMostFour row)))
+069 | - | ∀ row, accepted row ↔ (isObject row ∧ ((integerBar row ∧ ¬ stringFoo row) ∨ (¬ integerBar row ∧ stringFoo row)))
+070 | - | ∀ row, accepted row ↔ (isObject row ∧ hasFoo row ∧ ((hasBar row ∧ ¬ hasBaz row) ∨ (¬ hasBar row ∧ hasBaz row)))
+071 | - | ∀ row, accepted row ↔ (isObject row ∧ ((hasBar row ∧ ¬ hasFoo row) ∨ (¬ hasBar row ∧ hasFoo row)))
+072 | - | ∀ row, accepted row ↔ (¬ isString row ∨ onlyLowerA row)
+073 | 1 | ∀ row, accepted row → ¬ matchingNonInteger row
+074 | - | ∀ row, accepted row ↔ (allIntegers row ∧ ¬ doubleAOverTwenty row)
+075 | 1 | ∀ row, accepted row → (¬ digitsNonBoolean row ∧ ¬ xNonString row)
+076 | - | ∀ row, accepted row ↔ ¬ keyWithB row
+077 | 2 | ∀ row, (isObject row ∧ ¬ letterKeyNonNumeric row) → accepted row
+078 | 2 | ∀ row, ((hasFoo row → integerFoo row) ∧ (hasBar row → stringBar row)) → accepted row
+079 | 1 | ∀ row, accepted row → ((hasFoo row → (fooArray row ∧ ¬ fooTooLong row)) ∧ (hasBar row → barArray row) ∧ ¬ shortMatchingArray row ∧ ¬ nonIntegerExtra row)
+080 | 3 | ∀ row, ¬ hasBar row → accepted row
+081 | - | ∀ row, accepted row ↔ (¬ badProto row ∧ ¬ badConstructor row ∧ ¬ badLength row)
+082 | - | ∀ row, accepted row ↔ ¬ hasLongName row
+083 | 2 | ∀ row, ¬ badKey row → accepted row
+084 | - | ∀ row, accepted row ↔ ¬ hasOtherKey row
+085 | - | ∀ row, accepted row ↔ ¬ hasOtherKey row
+086 | - | ∀ row, accepted row ↔ (¬ isObject row ∨ hasFoo row)
+087 | - | ∀ row, accepted row ↔ (¬ isObject row ∨ (hasProto row ∧ hasToString row ∧ hasConstructor row))
+088 | - | ∀ row, accepted row ↔ isInteger row
+089 | - | ∀ row, accepted row ↔ isNumber row
+090 | 2 | ∀ row, accepted row → isString row
+091 | - | ∀ row, accepted row ↔ isObject row
+092 | - | ∀ row, accepted row ↔ isArray row
+093 | - | ∀ row, accepted row ↔ isBoolean row
+094 | - | ∀ row, accepted row ↔ isNull row
+095 | - | ∀ row, accepted row ↔ (isInteger row ∨ isString row)
+096 | 3 | ∀ row, (isArray row ∨ isObject row) → accepted row
+097 | - | ∀ row, accepted row ↔ (isArray row ∨ isObject row ∨ isNull row)
+098 | 2 | ∀ row, (¬ isArray row ∨ ¬ duplicate row) → accepted row
+099 | - | ∀ row, accepted row ↔ (¬ isArray row ∨ (¬ overTwo row ∧ allBoolean row ∧ ¬ duplicate row))
+100 | 3 | ∀ row, (¬ isArray row ∨ (¬ overTwo row ∧ allBoolean row)) → accepted row

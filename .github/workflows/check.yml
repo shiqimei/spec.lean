@@ -32,3 +32,8 @@ jobs:
           ~/.elan/bin/lean -o "$RUNNER_TEMP/English.olean" English.lean
           LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/ControlledEnglish.lean
           LEAN_PATH="$RUNNER_TEMP" ~/.elan/bin/lean examples/Relations.lean
+      - name: Replay the three-way comparison
+        shell: bash
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 -B experiment/run.py | diff -u experiment/results.txt -

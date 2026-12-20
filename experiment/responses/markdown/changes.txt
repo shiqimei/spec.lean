@@ -1,0 +1,20 @@
+001 | - | Accept exactly when isObject is false or hasOtherKey is false. | ARAA
+004 | 1 | Accept only if isObject is false or both integerBar and stringFoo hold. | ?RR?R
+005 | - | Accept exactly when isNumber is false or both divisibleByTwo and divisibleByThree hold. | RRRRRRAA
+008 | - | Accept exactly when isObject is false or exactly one of integerBar and stringFoo holds. | AARR
+018 | - | Accept exactly when isArray is false or at least one of hasNonnumeric and hasAtLeastFive holds. | ARRA
+021 | - | Accept exactly when isArray is false or at least one of allNumbersEven, hasNonnumeric and hasMultipleOfThree holds. | AAAR
+022 | 4 | Accept only if isArray is false or hasAdmin, hasSecond and secondNumeric all hold. | RRR?
+024 | 1 | Accept whenever isArray is false or both twoOrMoreOnes holds and overTwoOnes is false. | ??A?
+027 | - | Accept exactly when isArray is false or twoOrMoreOnes is false. | AAR
+030 | - | Accept exactly when hasFoo is false or hasBar holds. | ARAAA
+031 | - | Accept exactly when hasQuux is false or both hasFoo and hasBar hold. | AAARRR
+039 | - | Accept exactly when isObject, hasBar, barIsBar, hasFoo and fooIsFoo all hold. | ARRRRR
+043 | - | Accept exactly when isNumber is false or the applicable test holds (atLeastMinusTen when negative holds, evenNumber otherwise). | ARAR
+052 | 1 | Accept only if isString is false or belowTwo holds. | ?RR?
+054 | 2 | Accept whenever isNumber is false or belowThree holds. | A??A
+058 | - | Accept exactly when isString holds and belowTwo is false. | AARR
+067 | - | Accept exactly when isInteger holds, isNumber is false or atLeastTwo holds. | AAAR
+070 | - | Accept exactly when isObject and hasFoo hold and at least one of hasBar and hasBaz holds. | RAAA
+078 | - | Accept exactly when both implications hold (hasFoo implies integerFoo and hasBar implies stringBar). | ARRA
+099 | - | Accept exactly when isArray is false or both allBoolean holds and overTwo is false. | AAR

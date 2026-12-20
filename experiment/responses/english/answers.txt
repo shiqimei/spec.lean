@@ -1,0 +1,100 @@
+001 | 2 | Every (not isObject or not hasOtherKey) is accepted
+002 | - | Every input is (accepted if and only if allExtrasBoolean)
+003 | - | Every input is (accepted if and only if (not isObject or (integerBar and stringFoo)))
+004 | 1 | Every accepted is (not isObject or (integerBar and (stringFoo and nullBaz)))
+005 | - | Every input is (accepted if and only if (not isNumber or (divisibleByTwo and (divisibleByThree and divisibleByFive))))
+006 | 4 | Every (isInteger or ((isNumber and atLeastTwo) or not isNumber)) is accepted
+007 | 1 | Every (isString and (atMostTwo or atLeastFour)) is accepted
+008 | - | Every input is (accepted if and only if (not isObject or (integerBar or stringFoo)))
+009 | 1 | Every accepted is equalsTwo
+010 | 2 | Every ((isObject and twoKeys) and (fooIsBar and bazIsBax)) is accepted
+011 | 1 | Every accepted is (isArray and (lengthOne and firstEqualsFooBar))
+012 | - | Every input is (accepted if and only if isFalse)
+013 | 2 | Every isTrue is accepted
+014 | - | Every input is (accepted if and only if isZero)
+015 | - | Every input is (accepted if and only if isOne)
+016 | 2 | Every equalsMinusTwo is accepted
+017 | - | Every input is (accepted if and only if equalsTarget)
+018 | 1 | Every accepted is (not isArray or (hasNonnumeric or hasAtLeastFive))
+019 | 3 | Every (not isArray or hasFive) is accepted
+020 | - | Every input is (accepted if and only if not isArray)
+021 | - | Every input is (accepted if and only if (not isArray or (allNumbersEven and (hasNonnumeric or hasMultipleOfThree))))
+022 | 2 | Every accepted is (not isArray or (hasAdmin and (not hasSecond or secondNumeric)))
+023 | 1 | Every (not isArray or hasOne) is accepted
+024 | 1 | Every (not isArray or twoOrMoreOnes) is accepted
+025 | 1 | Every (not isArray or (twoOrMoreOnes and not overTwoOnes)) is accepted
+026 | 3 | Every (not isArray or not twoOrMoreOnes) is accepted
+027 | - | Every input is (accepted if and only if (not isArray or (hasOne and not twoOrMoreOnes)))
+028 | 2 | Every accepted is (not isArray or (hasOne and not overThreeOnes))
+029 | - | Every input is (accepted if and only if (isObject and (not hasAlpha or (alphaNumeric and not alphaAboveThree))))
+030 | - | Every input is (accepted if and only if (not hasBar or hasFoo))
+031 | 1 | Every accepted is (not hasQuux or (hasFoo and hasBar))
+032 | 1 | Every accepted is ((not hasLF or hasCR) and (not hasDoubleQuote or hasSingleQuote))
+033 | 1 | Every accepted is (not hasBar or (integerBar and (not hasFoo or integerFoo)))
+034 | - | Every input is (accepted if and only if not hasBar)
+035 | 1 | Every accepted is ((not hasTab or fourOrMoreKeys) and (not hasSingleQuote or hasDoubleQuote))
+036 | 1 | Every (not hasFoo or onlyBarKeys) is accepted
+037 | 1 | Every accepted is (isSix or (isFoo or (emptyArray or (isTrue or exactlyFooTwelve))))
+038 | 1 | Every accepted is (isSix or isNull)
+039 | - | Every input is (accepted if and only if (isObject and (barIsBar and (not hasFoo or fooIsFoo))))
+040 | - | Every input is (accepted if and only if (isString and (matchesLF or matchesCR)))
+041 | 1 | Every accepted is (not (isNumber and negative) or atLeastMinusTen)
+042 | - | Every input is (accepted if and only if (not isNumber or (negative or evenNumber)))
+043 | 1 | Every accepted is (not isNumber or ((negative and atLeastMinusTen) or (not negative and evenNumber)))
+044 | 3 | Every (isString and ((shortString and isYes) or (not shortString and isOther))) is accepted
+045 | 2 | Every (not isArray or allIntegers) is accepted
+046 | 2 | Every (not isArray or ((not hasFirst or firstInteger) and (not hasSecond or secondString))) is accepted
+047 | 1 | Every accepted is (not isArray or not hasSecond)
+048 | - | Every input is (accepted if and only if (((isArray and not overThree) and (allArrays and not longInnerArray)) and (entriesObjects and allEntriesHaveFoo)))
+049 | - | Every input is (accepted if and only if (isArray and ((levelOneArrays and levelTwoArrays) and (levelThreeArrays and levelFourNumbers))))
+050 | - | Every input is (accepted if and only if (not isArray or not overThree))
+051 | 1 | Every accepted is (not isArray or not aboveTwo)
+052 | 1 | Every accepted is (not isString or not aboveTwo)
+053 | - | Every input is (accepted if and only if (not isObject or not aboveTwo))
+054 | 3 | Every (not isNumber or not aboveThree) is accepted
+055 | 1 | Every accepted is (not isNumber or not aboveLimit)
+056 | 2 | Every (not isNumber or belowThree) is accepted
+057 | - | Every input is (accepted if and only if (not isArray or hasFirst))
+058 | - | Every input is (accepted if and only if (not isString or not belowTwo))
+059 | 1 | Every accepted is (not isObject or hasFirst)
+060 | 1 | Every accepted is (not isNumber or not belowLimit)
+061 | 3 | Every (not isNumber or not belowLimit) is accepted
+062 | - | Every input is (accepted if and only if (not isNumber or aboveLimit))
+063 | - | Every input is (accepted if and only if (not isNumber or evenNumber))
+064 | - | Every input is (accepted if and only if (not isNumber or multipleOfOnePointFive))
+065 | - | Every input is (accepted if and only if (not isInteger and not isBoolean))
+066 | 1 | Every accepted is (not isObject or (hasFoo and not stringFoo))
+067 | - | Every input is (accepted if and only if not (isInteger if and only if (not isNumber or atLeastTwo)))
+068 | - | Every input is (accepted if and only if (isString and not (atLeastTwo if and only if atMostFour)))
+069 | - | Every input is (accepted if and only if (isObject and not (integerBar if and only if stringFoo)))
+070 | - | Every input is (accepted if and only if ((isObject and hasFoo) and not (hasBar if and only if hasBaz)))
+071 | - | Every input is (accepted if and only if (isObject and not (hasBar if and only if hasFoo)))
+072 | - | Every input is (accepted if and only if (not isString or onlyLowerA))
+073 | 1 | Every accepted is not matchingNonInteger
+074 | - | Every input is (accepted if and only if (allIntegers and not doubleAOverTwenty))
+075 | 1 | Every accepted is (not digitsNonBoolean and not xNonString)
+076 | - | Every input is (accepted if and only if not keyWithB)
+077 | 2 | Every (isObject and not letterKeyNonNumeric) is accepted
+078 | 2 | Every ((not hasFoo or integerFoo) and (not hasBar or stringBar)) is accepted
+079 | 1 | Every accepted is (((not hasFoo or (fooArray and not fooTooLong)) and (not hasBar or barArray)) and (not shortMatchingArray and not nonIntegerExtra))
+080 | 3 | Every not hasBar is accepted
+081 | - | Every input is (accepted if and only if (not badProto and (not badConstructor and not badLength)))
+082 | - | Every input is (accepted if and only if not hasLongName)
+083 | 2 | Every not badKey is accepted
+084 | - | Every input is (accepted if and only if not hasOtherKey)
+085 | - | Every input is (accepted if and only if not hasOtherKey)
+086 | - | Every input is (accepted if and only if (not isObject or hasFoo))
+087 | - | Every input is (accepted if and only if (not isObject or (hasProto and (hasToString and hasConstructor))))
+088 | - | Every input is (accepted if and only if isInteger)
+089 | - | Every input is (accepted if and only if isNumber)
+090 | 2 | Every accepted is isString
+091 | - | Every input is (accepted if and only if isObject)
+092 | - | Every input is (accepted if and only if isArray)
+093 | - | Every input is (accepted if and only if isBoolean)
+094 | - | Every input is (accepted if and only if isNull)
+095 | - | Every input is (accepted if and only if (isInteger or isString))
+096 | 3 | Every (isArray or isObject) is accepted
+097 | - | Every input is (accepted if and only if (isArray or (isObject or isNull)))
+098 | 2 | Every (not isArray or not duplicate) is accepted
+099 | - | Every input is (accepted if and only if (not isArray or (not overTwo and (allBoolean and not duplicate))))
+100 | 3 | Every (not isArray or (not overTwo and allBoolean)) is accepted

@@ -41,6 +41,11 @@ Two Git steps also need a definition of event order. Lean checks the
 [delivery rule](examples/ControlledEnglish.lean) against `Agents.MayReport`
 for every task and history.
 
+In a [three-way comparison on 100 fresh validation rules](experiment/README.md),
+Markdown, native Lean and controlled English tied on all sampled decisions.
+Lean proved that 98 pairs of formal rules agree for arbitrary predicates.
+The other two exposed assumptions about how the input facts relate.
+
 ## Ask a question
 
 `Spec Model` is a predicate on possible models. For example, let the model
